@@ -1,0 +1,109 @@
+{
+  "states": [
+    {
+      "id": 1,
+      "fingerprint": -6643621854162091339,
+      "variables": {
+        "count": 0
+      },
+      "initial": true
+    },
+    {
+      "id": 2,
+      "fingerprint": 3654075101858237137,
+      "variables": {
+        "count": 1
+      },
+      "initial": false
+    },
+    {
+      "id": 3,
+      "fingerprint": -4460319104604244970,
+      "variables": {
+        "count": 2
+      },
+      "initial": false
+    },
+    {
+      "id": 4,
+      "fingerprint": 6008153238037429362,
+      "variables": {
+        "count": 3
+      },
+      "initial": false
+    },
+    {
+      "id": 5,
+      "fingerprint": 6945854575122804723,
+      "variables": {
+        "count": 4
+      },
+      "initial": false
+    },
+    {
+      "id": 6,
+      "fingerprint": -1072880351811016809,
+      "variables": {
+        "count": 5
+      },
+      "initial": false
+    }
+  ],
+  "transitions": [
+    {
+      "from": 1,
+      "to": 2,
+      "action": "Increment"
+    },
+    {
+      "from": 1,
+      "to": 1,
+      "action": "Reset"
+    },
+    {
+      "from": 2,
+      "to": 3,
+      "action": "Increment"
+    },
+    {
+      "from": 2,
+      "to": 1,
+      "action": "Reset"
+    },
+    {
+      "from": 3,
+      "to": 4,
+      "action": "Increment"
+    },
+    {
+      "from": 3,
+      "to": 1,
+      "action": "Reset"
+    },
+    {
+      "from": 4,
+      "to": 5,
+      "action": "Increment"
+    },
+    {
+      "from": 4,
+      "to": 1,
+      "action": "Reset"
+    },
+    {
+      "from": 5,
+      "to": 6,
+      "action": "Increment"
+    },
+    {
+      "from": 5,
+      "to": 1,
+      "action": "Reset"
+    },
+    {
+      "from": 6,
+      "to": 1,
+      "action": "Reset"
+    }
+  ]
+}

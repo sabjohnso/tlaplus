@@ -55,6 +55,8 @@ tlatools/states
 tlatools/org.lamport.tlatools/states/
 examples/*/states/
 general/performance/states/
+*_TTrace_*.bin
+*_TTrace_*.tla
 
 # ── Project-specific ─────────────────────────────────────────────────
 */screenshots
@@ -79,6 +81,14 @@ junitvmwatcher[0-9]*.properties
 Debug05SimTest.json
 Debug05SimTest.bin
 tlatools/org.lamport.tlatools/test-model/test.out
+
+# ── Python ───────────────────────────────────────────────────────────
+__pycache__/
+*.pyc
+
+# ── Emacs ────────────────────────────────────────────────────────────
+*~
+*.elc
 
 # ── OS / Editor ──────────────────────────────────────────────────────
 .DS_Store

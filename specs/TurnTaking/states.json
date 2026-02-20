@@ -1,0 +1,260 @@
+{
+  "states": [
+    {
+      "id": 1,
+      "fingerprint": -2528991993657657121,
+      "variables": {
+        "pc": {
+          "0": "idle",
+          "1": "idle"
+        },
+        "turn": 0
+      },
+      "initial": true
+    },
+    {
+      "id": 2,
+      "fingerprint": -7711328058153899396,
+      "variables": {
+        "pc": {
+          "0": "waiting",
+          "1": "idle"
+        },
+        "turn": 0
+      },
+      "initial": false
+    },
+    {
+      "id": 3,
+      "fingerprint": -5843905748764481228,
+      "variables": {
+        "pc": {
+          "0": "idle",
+          "1": "idle"
+        },
+        "turn": 1
+      },
+      "initial": false
+    },
+    {
+      "id": 4,
+      "fingerprint": -8792850709296981802,
+      "variables": {
+        "pc": {
+          "0": "idle",
+          "1": "waiting"
+        },
+        "turn": 0
+      },
+      "initial": false
+    },
+    {
+      "id": 5,
+      "fingerprint": -2810782629252308826,
+      "variables": {
+        "pc": {
+          "0": "cs",
+          "1": "idle"
+        },
+        "turn": 0
+      },
+      "initial": false
+    },
+    {
+      "id": 6,
+      "fingerprint": 3354787794446908436,
+      "variables": {
+        "pc": {
+          "0": "waiting",
+          "1": "waiting"
+        },
+        "turn": 0
+      },
+      "initial": false
+    },
+    {
+      "id": 7,
+      "fingerprint": -1802941244661941353,
+      "variables": {
+        "pc": {
+          "0": "waiting",
+          "1": "idle"
+        },
+        "turn": 1
+      },
+      "initial": false
+    },
+    {
+      "id": 8,
+      "fingerprint": -578442774224697027,
+      "variables": {
+        "pc": {
+          "0": "idle",
+          "1": "waiting"
+        },
+        "turn": 1
+      },
+      "initial": false
+    },
+    {
+      "id": 9,
+      "fingerprint": 5186549352490832036,
+      "variables": {
+        "pc": {
+          "0": "cs",
+          "1": "waiting"
+        },
+        "turn": 0
+      },
+      "initial": false
+    },
+    {
+      "id": 10,
+      "fingerprint": 6669804903645261311,
+      "variables": {
+        "pc": {
+          "0": "waiting",
+          "1": "waiting"
+        },
+        "turn": 1
+      },
+      "initial": false
+    },
+    {
+      "id": 11,
+      "fingerprint": 8969637600752366665,
+      "variables": {
+        "pc": {
+          "0": "idle",
+          "1": "cs"
+        },
+        "turn": 1
+      },
+      "initial": false
+    },
+    {
+      "id": 12,
+      "fingerprint": -5175968627212988289,
+      "variables": {
+        "pc": {
+          "0": "waiting",
+          "1": "cs"
+        },
+        "turn": 1
+      },
+      "initial": false
+    }
+  ],
+  "transitions": [
+    {
+      "from": 1,
+      "to": 2,
+      "action": "Request(0)"
+    },
+    {
+      "from": 1,
+      "to": 3,
+      "action": "PassTurn(0)"
+    },
+    {
+      "from": 1,
+      "to": 4,
+      "action": "Request(1)"
+    },
+    {
+      "from": 2,
+      "to": 5,
+      "action": "Enter(0)"
+    },
+    {
+      "from": 2,
+      "to": 6,
+      "action": "Request(1)"
+    },
+    {
+      "from": 3,
+      "to": 7,
+      "action": "Request(0)"
+    },
+    {
+      "from": 3,
+      "to": 8,
+      "action": "Request(1)"
+    },
+    {
+      "from": 3,
+      "to": 1,
+      "action": "PassTurn(1)"
+    },
+    {
+      "from": 4,
+      "to": 6,
+      "action": "Request(0)"
+    },
+    {
+      "from": 4,
+      "to": 8,
+      "action": "PassTurn(0)"
+    },
+    {
+      "from": 5,
+      "to": 3,
+      "action": "Exit(0)"
+    },
+    {
+      "from": 5,
+      "to": 9,
+      "action": "Request(1)"
+    },
+    {
+      "from": 6,
+      "to": 9,
+      "action": "Enter(0)"
+    },
+    {
+      "from": 7,
+      "to": 10,
+      "action": "Request(1)"
+    },
+    {
+      "from": 7,
+      "to": 2,
+      "action": "PassTurn(1)"
+    },
+    {
+      "from": 8,
+      "to": 10,
+      "action": "Request(0)"
+    },
+    {
+      "from": 8,
+      "to": 11,
+      "action": "Enter(1)"
+    },
+    {
+      "from": 9,
+      "to": 8,
+      "action": "Exit(0)"
+    },
+    {
+      "from": 10,
+      "to": 12,
+      "action": "Enter(1)"
+    },
+    {
+      "from": 11,
+      "to": 12,
+      "action": "Request(0)"
+    },
+    {
+      "from": 11,
+      "to": 1,
+      "action": "Exit(1)"
+    },
+    {
+      "from": 12,
+      "to": 2,
+      "action": "Exit(1)"
+    }
+  ]
+}

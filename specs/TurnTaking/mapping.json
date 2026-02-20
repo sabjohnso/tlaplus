@@ -1,0 +1,26 @@
+{
+  "spec": "TurnTaking",
+  "namespace": "turn_taking",
+  "header": "turn_taking.h",
+  "init": "State::init()",
+  "actions": {
+    "Request(0)": { "method": "request(0)", "guarded": true },
+    "Request(1)": { "method": "request(1)", "guarded": true },
+    "Enter(0)":   { "method": "enter(0)",   "guarded": true },
+    "Enter(1)":   { "method": "enter(1)",   "guarded": true },
+    "Exit(0)":    { "method": "exit_cs(0)", "guarded": true },
+    "Exit(1)":    { "method": "exit_cs(1)", "guarded": true },
+    "PassTurn(0)": { "method": "pass_turn(0)", "guarded": true },
+    "PassTurn(1)": { "method": "pass_turn(1)", "guarded": true }
+  },
+  "variables": {
+    "pc.0":  { "accessor": "pc(0)" },
+    "pc.1":  { "accessor": "pc(1)" },
+    "turn":  { "accessor": "turn()" }
+  },
+  "invariants": ["type_ok()", "mutual_exclusion()", "turn_holder_in_cs()"],
+  "value_map": {
+    "pc.0": { "idle": "Phase::Idle", "waiting": "Phase::Waiting", "cs": "Phase::Cs" },
+    "pc.1": { "idle": "Phase::Idle", "waiting": "Phase::Waiting", "cs": "Phase::Cs" }
+  }
+}

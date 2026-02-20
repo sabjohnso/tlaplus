@@ -1,0 +1,20 @@
+{
+  "spec": "DieHard",
+  "namespace": "die_hard",
+  "header": "die_hard.h",
+  "init": "State::init()",
+  "actions": {
+    "FillSmall":  "fill_small()",
+    "FillBig":    "fill_big()",
+    "EmptySmall": "empty_small()",
+    "EmptyBig":   "empty_big()",
+    "SmallToBig": "small_to_big()",
+    "BigToSmall": "big_to_small()"
+  },
+  "variables": {
+    "small": { "accessor": "small()" },
+    "big":   { "accessor": "big()" }
+  },
+  "invariants": ["type_ok()"],
+  "value_map": {}
+}

@@ -1,0 +1,25 @@
+{
+  "spec": "Disruptor",
+  "namespace": "disruptor",
+  "header": "disruptor.h",
+  "init": "State::init(3, 2)",
+  "actions": {
+    "Publish":    { "method": "publish(6)", "guarded": true },
+    "Consume(0)": { "method": "consume(0)", "guarded": true },
+    "Consume(1)": { "method": "consume(1)", "guarded": true }
+  },
+  "variables": {
+    "published":   { "accessor": "published()" },
+    "consumed.0":  { "accessor": "consumed(0)" },
+    "consumed.1":  { "accessor": "consumed(1)" },
+    "buffer.0":    { "accessor": "buffer_at(0)" },
+    "buffer.1":    { "accessor": "buffer_at(1)" },
+    "buffer.2":    { "accessor": "buffer_at(2)" }
+  },
+  "invariants": ["type_ok(6)", "no_overwrite()", "no_read_ahead()", "read_correctness()"],
+  "value_map": {
+    "buffer.0": { "6": "std::nullopt" },
+    "buffer.1": { "6": "std::nullopt" },
+    "buffer.2": { "6": "std::nullopt" }
+  }
+}

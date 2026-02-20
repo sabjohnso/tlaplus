@@ -1,0 +1,630 @@
+{
+  "states": [
+    {
+      "id": 1,
+      "fingerprint": 3333753812965845382,
+      "variables": {
+        "small": 0,
+        "big": 0
+      },
+      "initial": true
+    },
+    {
+      "id": 2,
+      "fingerprint": -626716939997894366,
+      "variables": {
+        "small": 3,
+        "big": 0
+      },
+      "initial": false
+    },
+    {
+      "id": 3,
+      "fingerprint": 1997811590564374986,
+      "variables": {
+        "small": 0,
+        "big": 5
+      },
+      "initial": false
+    },
+    {
+      "id": 4,
+      "fingerprint": -4416047561100154514,
+      "variables": {
+        "small": 3,
+        "big": 5
+      },
+      "initial": false
+    },
+    {
+      "id": 5,
+      "fingerprint": -2250450530199354617,
+      "variables": {
+        "small": 0,
+        "big": 3
+      },
+      "initial": false
+    },
+    {
+      "id": 6,
+      "fingerprint": 8955570331192354268,
+      "variables": {
+        "small": 3,
+        "big": 2
+      },
+      "initial": false
+    },
+    {
+      "id": 7,
+      "fingerprint": 4164246392870175651,
+      "variables": {
+        "small": 3,
+        "big": 3
+      },
+      "initial": false
+    },
+    {
+      "id": 8,
+      "fingerprint": -6537475235545537160,
+      "variables": {
+        "small": 0,
+        "big": 2
+      },
+      "initial": false
+    },
+    {
+      "id": 9,
+      "fingerprint": -8173191584548388077,
+      "variables": {
+        "small": 1,
+        "big": 5
+      },
+      "initial": false
+    },
+    {
+      "id": 10,
+      "fingerprint": 7090406079850595323,
+      "variables": {
+        "small": 2,
+        "big": 0
+      },
+      "initial": false
+    },
+    {
+      "id": 11,
+      "fingerprint": -4942553333251865761,
+      "variables": {
+        "small": 1,
+        "big": 0
+      },
+      "initial": false
+    },
+    {
+      "id": 12,
+      "fingerprint": 6313016039488766903,
+      "variables": {
+        "small": 2,
+        "big": 5
+      },
+      "initial": false
+    },
+    {
+      "id": 13,
+      "fingerprint": 7764536356485402617,
+      "variables": {
+        "small": 0,
+        "big": 1
+      },
+      "initial": false
+    },
+    {
+      "id": 14,
+      "fingerprint": -8703769365358522607,
+      "variables": {
+        "small": 3,
+        "big": 4
+      },
+      "initial": false
+    },
+    {
+      "id": 15,
+      "fingerprint": -5562078026739396771,
+      "variables": {
+        "small": 3,
+        "big": 1
+      },
+      "initial": false
+    },
+    {
+      "id": 16,
+      "fingerprint": 6790114102707130293,
+      "variables": {
+        "small": 0,
+        "big": 4
+      },
+      "initial": false
+    }
+  ],
+  "transitions": [
+    {
+      "from": 1,
+      "to": 2,
+      "action": "FillSmall"
+    },
+    {
+      "from": 1,
+      "to": 3,
+      "action": "FillBig"
+    },
+    {
+      "from": 1,
+      "to": 1,
+      "action": "EmptySmall"
+    },
+    {
+      "from": 1,
+      "to": 1,
+      "action": "EmptyBig"
+    },
+    {
+      "from": 1,
+      "to": 1,
+      "action": "SmallToBig"
+    },
+    {
+      "from": 1,
+      "to": 1,
+      "action": "BigToSmall"
+    },
+    {
+      "from": 2,
+      "to": 2,
+      "action": "FillSmall"
+    },
+    {
+      "from": 2,
+      "to": 4,
+      "action": "FillBig"
+    },
+    {
+      "from": 2,
+      "to": 1,
+      "action": "EmptySmall"
+    },
+    {
+      "from": 2,
+      "to": 2,
+      "action": "EmptyBig"
+    },
+    {
+      "from": 2,
+      "to": 5,
+      "action": "SmallToBig"
+    },
+    {
+      "from": 2,
+      "to": 2,
+      "action": "BigToSmall"
+    },
+    {
+      "from": 3,
+      "to": 4,
+      "action": "FillSmall"
+    },
+    {
+      "from": 3,
+      "to": 3,
+      "action": "FillBig"
+    },
+    {
+      "from": 3,
+      "to": 3,
+      "action": "EmptySmall"
+    },
+    {
+      "from": 3,
+      "to": 1,
+      "action": "EmptyBig"
+    },
+    {
+      "from": 3,
+      "to": 3,
+      "action": "SmallToBig"
+    },
+    {
+      "from": 3,
+      "to": 6,
+      "action": "BigToSmall"
+    },
+    {
+      "from": 4,
+      "to": 4,
+      "action": "FillSmall"
+    },
+    {
+      "from": 4,
+      "to": 4,
+      "action": "FillBig"
+    },
+    {
+      "from": 4,
+      "to": 3,
+      "action": "EmptySmall"
+    },
+    {
+      "from": 4,
+      "to": 2,
+      "action": "EmptyBig"
+    },
+    {
+      "from": 4,
+      "to": 4,
+      "action": "SmallToBig"
+    },
+    {
+      "from": 4,
+      "to": 4,
+      "action": "BigToSmall"
+    },
+    {
+      "from": 5,
+      "to": 7,
+      "action": "FillSmall"
+    },
+    {
+      "from": 5,
+      "to": 3,
+      "action": "FillBig"
+    },
+    {
+      "from": 5,
+      "to": 5,
+      "action": "EmptySmall"
+    },
+    {
+      "from": 5,
+      "to": 1,
+      "action": "EmptyBig"
+    },
+    {
+      "from": 5,
+      "to": 5,
+      "action": "SmallToBig"
+    },
+    {
+      "from": 5,
+      "to": 2,
+      "action": "BigToSmall"
+    },
+    {
+      "from": 6,
+      "to": 6,
+      "action": "FillSmall"
+    },
+    {
+      "from": 6,
+      "to": 4,
+      "action": "FillBig"
+    },
+    {
+      "from": 6,
+      "to": 8,
+      "action": "EmptySmall"
+    },
+    {
+      "from": 6,
+      "to": 2,
+      "action": "EmptyBig"
+    },
+    {
+      "from": 6,
+      "to": 3,
+      "action": "SmallToBig"
+    },
+    {
+      "from": 6,
+      "to": 6,
+      "action": "BigToSmall"
+    },
+    {
+      "from": 7,
+      "to": 7,
+      "action": "FillSmall"
+    },
+    {
+      "from": 7,
+      "to": 4,
+      "action": "FillBig"
+    },
+    {
+      "from": 7,
+      "to": 5,
+      "action": "EmptySmall"
+    },
+    {
+      "from": 7,
+      "to": 2,
+      "action": "EmptyBig"
+    },
+    {
+      "from": 7,
+      "to": 9,
+      "action": "SmallToBig"
+    },
+    {
+      "from": 7,
+      "to": 7,
+      "action": "BigToSmall"
+    },
+    {
+      "from": 8,
+      "to": 6,
+      "action": "FillSmall"
+    },
+    {
+      "from": 8,
+      "to": 3,
+      "action": "FillBig"
+    },
+    {
+      "from": 8,
+      "to": 8,
+      "action": "EmptySmall"
+    },
+    {
+      "from": 8,
+      "to": 1,
+      "action": "EmptyBig"
+    },
+    {
+      "from": 8,
+      "to": 8,
+      "action": "SmallToBig"
+    },
+    {
+      "from": 8,
+      "to": 10,
+      "action": "BigToSmall"
+    },
+    {
+      "from": 9,
+      "to": 4,
+      "action": "FillSmall"
+    },
+    {
+      "from": 9,
+      "to": 9,
+      "action": "FillBig"
+    },
+    {
+      "from": 9,
+      "to": 3,
+      "action": "EmptySmall"
+    },
+    {
+      "from": 9,
+      "to": 11,
+      "action": "EmptyBig"
+    },
+    {
+      "from": 9,
+      "to": 9,
+      "action": "SmallToBig"
+    },
+    {
+      "from": 9,
+      "to": 7,
+      "action": "BigToSmall"
+    },
+    {
+      "from": 10,
+      "to": 2,
+      "action": "FillSmall"
+    },
+    {
+      "from": 10,
+      "to": 12,
+      "action": "FillBig"
+    },
+    {
+      "from": 10,
+      "to": 1,
+      "action": "EmptySmall"
+    },
+    {
+      "from": 10,
+      "to": 10,
+      "action": "EmptyBig"
+    },
+    {
+      "from": 10,
+      "to": 8,
+      "action": "SmallToBig"
+    },
+    {
+      "from": 10,
+      "to": 10,
+      "action": "BigToSmall"
+    },
+    {
+      "from": 11,
+      "to": 2,
+      "action": "FillSmall"
+    },
+    {
+      "from": 11,
+      "to": 9,
+      "action": "FillBig"
+    },
+    {
+      "from": 11,
+      "to": 1,
+      "action": "EmptySmall"
+    },
+    {
+      "from": 11,
+      "to": 11,
+      "action": "EmptyBig"
+    },
+    {
+      "from": 11,
+      "to": 13,
+      "action": "SmallToBig"
+    },
+    {
+      "from": 11,
+      "to": 11,
+      "action": "BigToSmall"
+    },
+    {
+      "from": 12,
+      "to": 4,
+      "action": "FillSmall"
+    },
+    {
+      "from": 12,
+      "to": 12,
+      "action": "FillBig"
+    },
+    {
+      "from": 12,
+      "to": 3,
+      "action": "EmptySmall"
+    },
+    {
+      "from": 12,
+      "to": 10,
+      "action": "EmptyBig"
+    },
+    {
+      "from": 12,
+      "to": 12,
+      "action": "SmallToBig"
+    },
+    {
+      "from": 12,
+      "to": 14,
+      "action": "BigToSmall"
+    },
+    {
+      "from": 13,
+      "to": 15,
+      "action": "FillSmall"
+    },
+    {
+      "from": 13,
+      "to": 3,
+      "action": "FillBig"
+    },
+    {
+      "from": 13,
+      "to": 13,
+      "action": "EmptySmall"
+    },
+    {
+      "from": 13,
+      "to": 1,
+      "action": "EmptyBig"
+    },
+    {
+      "from": 13,
+      "to": 13,
+      "action": "SmallToBig"
+    },
+    {
+      "from": 13,
+      "to": 11,
+      "action": "BigToSmall"
+    },
+    {
+      "from": 14,
+      "to": 14,
+      "action": "FillSmall"
+    },
+    {
+      "from": 14,
+      "to": 4,
+      "action": "FillBig"
+    },
+    {
+      "from": 14,
+      "to": 16,
+      "action": "EmptySmall"
+    },
+    {
+      "from": 14,
+      "to": 2,
+      "action": "EmptyBig"
+    },
+    {
+      "from": 14,
+      "to": 12,
+      "action": "SmallToBig"
+    },
+    {
+      "from": 14,
+      "to": 14,
+      "action": "BigToSmall"
+    },
+    {
+      "from": 15,
+      "to": 15,
+      "action": "FillSmall"
+    },
+    {
+      "from": 15,
+      "to": 4,
+      "action": "FillBig"
+    },
+    {
+      "from": 15,
+      "to": 13,
+      "action": "EmptySmall"
+    },
+    {
+      "from": 15,
+      "to": 2,
+      "action": "EmptyBig"
+    },
+    {
+      "from": 15,
+      "to": 16,
+      "action": "SmallToBig"
+    },
+    {
+      "from": 15,
+      "to": 15,
+      "action": "BigToSmall"
+    },
+    {
+      "from": 16,
+      "to": 14,
+      "action": "FillSmall"
+    },
+    {
+      "from": 16,
+      "to": 3,
+      "action": "FillBig"
+    },
+    {
+      "from": 16,
+      "to": 16,
+      "action": "EmptySmall"
+    },
+    {
+      "from": 16,
+      "to": 1,
+      "action": "EmptyBig"
+    },
+    {
+      "from": 16,
+      "to": 16,
+      "action": "SmallToBig"
+    },
+    {
+      "from": 16,
+      "to": 15,
+      "action": "BigToSmall"
+    }
+  ]
+}

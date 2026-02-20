@@ -1,0 +1,3 @@
+(executable
+ (name test_light_switch)
+ (libraries light_switch alcotest qcheck qcheck-alcotest))

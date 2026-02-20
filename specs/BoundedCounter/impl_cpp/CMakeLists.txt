@@ -1,0 +1,29 @@
+cmake_minimum_required(VERSION 3.14)
+project(bounded_counter_cpp LANGUAGES CXX)
+set(CMAKE_CXX_STANDARD 17)
+set(CMAKE_CXX_STANDARD_REQUIRED ON)
+
+add_library(bounded_counter src/bounded_counter.cpp)
+target_include_directories(bounded_counter PUBLIC include)
+
+add_executable(test_bounded_counter test/test_bounded_counter.cpp)
+target_link_libraries(test_bounded_counter PRIVATE bounded_counter)
+target_include_directories(test_bounded_counter PRIVATE /usr/local/include)
+
+add_executable(test_bounded_counter_gen test/test_bounded_counter_gen.cpp)
+target_link_libraries(test_bounded_counter_gen PRIVATE bounded_counter)
+target_include_directories(test_bounded_counter_gen PRIVATE /usr/local/include)
+
+add_executable(test_bounded_counter_laws test/test_bounded_counter_laws.cpp)
+target_link_libraries(test_bounded_counter_laws PRIVATE bounded_counter)
+target_include_directories(test_bounded_counter_laws PRIVATE /usr/local/include)
+
+add_executable(test_bounded_counter_sym test/test_bounded_counter_sym.cpp)
+target_link_libraries(test_bounded_counter_sym PRIVATE bounded_counter)
+target_include_directories(test_bounded_counter_sym PRIVATE /usr/local/include)
+
+enable_testing()
+add_test(NAME bounded_counter_tests COMMAND test_bounded_counter)
+add_test(NAME bounded_counter_gen_tests COMMAND test_bounded_counter_gen)
+add_test(NAME bounded_counter_law_tests COMMAND test_bounded_counter_laws)
+add_test(NAME bounded_counter_sym_tests COMMAND test_bounded_counter_sym)

@@ -1,0 +1,3 @@
+(executable
+ (name test_bounded_counter)
+ (libraries bounded_counter alcotest qcheck qcheck-alcotest))

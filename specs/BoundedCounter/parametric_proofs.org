@@ -1,0 +1,169 @@
+#+TITLE: Parametric Proofs: From Concrete Tests to Symbolic Abstraction
+#+STARTUP: showall
+
+* The Problem
+
+TLC model-checks a specification at fixed parameter values.  For
+BoundedCounter with ~N=5~, TLC explores 6 states and 11 transitions.  The
+generated tests ([[file:impl_cpp/test/test_bounded_counter_gen.cpp][test_bounded_counter_gen.cpp]]) verify every one of those
+states and transitions — but only for ~N=5~.
+
+The spec says ~CONSTANT N~ with ~N \in Nat \ {0}~.  The real claim is that the
+implementation is correct for /all/ positive N.
+
+* Three Levels of Generality
+
+** Level 1: Parametric Exhaustive Testing
+
+Since BoundedCounter's state space is O(N), we can exhaustively test every
+N from 1 to some large bound.  The algebraic law tests
+([[file:impl_cpp/test/test_bounded_counter_laws.cpp][test_bounded_counter_laws.cpp]]) express each line of the TLA+ spec as a
+universally quantified equation and verify it for N=1..500:
+
+#+begin_example
+  Law                       TLA+ Formula                 Quantifier
+  ────────────────────────  ───────────────────────────  ─────────────────────
+  init_count                Init == count = 0            ∀ n > 0
+  increment_enablement      count < N  (guard)           ∀ reachable s
+  increment_effect          count' = count + 1           ∀ s where count < max
+  reset_effect              count' = 0                   ∀ reachable s
+  type_ok_inductive         INVARIANT TypeOK             base + step
+  bounded_above_inductive   INVARIANT BoundedAbove       base + step
+#+end_example
+
+Results: 6 laws, 1,383,250 assertions, 125,750 states across 500
+configurations, 30ms.
+
+This is thorough but still empirical — it does not prove ~N=501~ works.
+
+** Level 2: Symbolic Abstraction (3-State Machine)
+
+The BoundedCounter spec distinguishes exactly 3 behavioral equivalence
+classes of states, regardless of N:
+
+| Class  | Concrete         | Why distinct                          |
+|--------+------------------+---------------------------------------|
+| ~Zero~ | ~count = 0~      | Init target, Reset target             |
+| ~Mid~  | ~0 < count < N~  | Increment enabled, not at boundary    |
+| ~Max~  | ~count = N~      | Increment disabled (guard fails)      |
+
+These form an abstract state machine with fixed structure:
+
+#+begin_example
+           ┌──────┐  inc   ┌──────┐  inc   ┌──────┐
+    init──▶│ Zero │──────▶│ Mid  │──────▶│ Max  │
+           └──┬───┘       └──┬───┘        └──────┘
+              │              │  ▲
+              │              │  └── inc (self-loop)
+              │              │
+              ◀──────────────┴────────────────────┘
+                          reset
+#+end_example
+
+Abstract transition rules:
+
+#+begin_example
+  init       → Zero
+  inc(Zero)  → Mid              (when N > 1)
+  inc(Zero)  → Max              (when N = 1; Mid is empty)
+  inc(Mid)   → Mid | Max        (nondeterministic)
+  inc(Max)   → disabled
+  reset(*)   → Zero
+#+end_example
+
+The nondeterminism in ~inc(Mid)~ is the signature of abstraction: the
+concrete model is deterministic, but the abstract class of the result
+depends on /which/ representative we're at.  Incrementing ~count=1~ at ~N=5~
+stays in Mid; incrementing ~count=4~ at ~N=5~ reaches Max.  The abstract
+model allows both.
+
+The symbolic tests ([[file:impl_cpp/test/test_bounded_counter_sym.cpp][test_bounded_counter_sym.cpp]]) verify:
+
+1. *Abstraction is well-defined* — every reachable state classifies to
+   exactly one of {Zero, Mid, Max}.
+2. *Simulation relation* — for every concrete state and action, the
+   classified result is in the set of abstract successors.
+3. *Invariants on abstract states* — type_ok and bounded_above hold for
+   one representative of each class.
+4. *Class uniformity* — invariant truth values are uniform within each class.
+
+Results: 10 tests, 1,130,744 assertions, 25ms.
+
+** Level 3: Structural Proof (Not Yet Implemented)
+
+The simulation tests (Part 2) still enumerate all concrete states — the
+abstraction must hold for /every/ concrete state, not just representatives.
+And the uniformity tests (Part 4) verify empirically that all Mid states
+agree on invariants.
+
+But for BoundedCounter, uniformity is /structural/:
+
+- ~type_ok(s) ≡ 0 ≤ s.count() ≤ s.max()~
+- By definition, ~Mid~ means ~0 < count < N~, which implies ~0 ≤ count ≤ N~.
+- Therefore ~type_ok~ is true for /every/ Mid state, by the definition of
+  the class — not by enumeration.
+
+This is a one-line proof, not a 500-iteration loop.
+
+The 3-state abstraction is the /structure/ of that proof: partition states
+into classes, show each class satisfies the invariant, done.  The tests in
+Part 4 are the empirical stand-in for that reasoning.
+
+* Where This Leads
+
+The progression reveals a spectrum:
+
+| Approach                | States checked | N values       | What it proves         |
+|-------------------------+----------------+----------------+------------------------|
+| TLC-generated (N=5)     |              6 | 1              | Correct at N=5         |
+| Algebraic laws (N=1..500) |       125,750 | 500            | Correct at N=1..500    |
+| Symbolic (3-state)      |       ~125,750 | 500 (empirical)| Structure for all N    |
+| Structural proof        |              3 | all            | Correct for all N      |
+
+Each level trades enumeration for reasoning:
+
+- *Level 1* (laws) names the properties but verifies by brute force.
+- *Level 2* (symbolic) identifies the right equivalence classes and
+  verifies the abstract machine, but still enumerates to confirm soundness.
+- *Level 3* (proof) would derive soundness from the definitions, needing
+  no enumeration at all.
+
+For BoundedCounter, the proof is trivial.  The interesting question is
+whether this approach generalises to richer examples:
+
+- *DieHard* has 16 states with no obvious parametric structure (capacities
+  are fixed constants, not a parameter).  No symbolic collapse.
+- *TurnTaking* has N=2 fixed, but the Token Ring generalises to N processes.
+  The abstract classes would be: idle/waiting/cs for each process relative
+  to the token holder.  The abstract machine would have ~3^2 = 9~ classes
+  (or fewer with symmetry).
+- *Disruptor* has 3 parameters (~BufSize~, ~NumConsumers~, ~MaxEvents~) and
+  78 states at small values.  The abstract classes would involve cursor
+  relationships: ~published - MinConsumed~ relative to ~BufSize~, each
+  consumer's lag, buffer slot occupancy.
+
+The richer the state space, the harder it is to find the right equivalence
+classes.  But BoundedCounter shows the pattern clearly: the spec's guard
+conditions (~count < N~, ~count = N~) /are/ the predicates that define the
+abstraction.
+
+* Files
+
+- Spec :: [[file:BoundedCounter.tla][BoundedCounter.tla]]
+- Algebraic law tests :: [[file:impl_cpp/test/test_bounded_counter_laws.cpp][test_bounded_counter_laws.cpp]]
+- Symbolic state tests :: [[file:impl_cpp/test/test_bounded_counter_sym.cpp][test_bounded_counter_sym.cpp]]
+- TLC-generated tests :: [[file:impl_cpp/test/test_bounded_counter_gen.cpp][test_bounded_counter_gen.cpp]]
+- Hand-written TDD tests :: [[file:impl_cpp/test/test_bounded_counter.cpp][test_bounded_counter.cpp]]
+
+* Key Insight
+
+#+begin_quote
+The spec's guard conditions are the predicates that define the abstraction.
+#+end_quote
+
+Every guard in a TLA+ action (~count < N~, ~pc[i] = "idle"~,
+~published - MinConsumed < BufSize~) partitions the state space into
+regions where the action is enabled or disabled.  The intersection of all
+these partitions gives the finest abstraction that preserves all behavioral
+distinctions.  For BoundedCounter, the two predicates ~count = 0~ (Reset
+target) and ~count < N~ (Increment guard) generate exactly 3 classes.

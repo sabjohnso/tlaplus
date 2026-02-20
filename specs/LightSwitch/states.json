@@ -1,0 +1,32 @@
+{
+  "states": [
+    {
+      "id": 1,
+      "fingerprint": -417833141558344219,
+      "variables": {
+        "light": "off"
+      },
+      "initial": true
+    },
+    {
+      "id": 2,
+      "fingerprint": 2487914108319862772,
+      "variables": {
+        "light": "on"
+      },
+      "initial": false
+    }
+  ],
+  "transitions": [
+    {
+      "from": 1,
+      "to": 2,
+      "action": "Toggle"
+    },
+    {
+      "from": 2,
+      "to": 1,
+      "action": "Toggle"
+    }
+  ]
+}

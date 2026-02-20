@@ -1,0 +1,19 @@
+{
+  "spec": "LightSwitch",
+  "namespace": "light_switch",
+  "header": "light_switch.h",
+  "init": "State::init()",
+  "actions": {
+    "Toggle": "toggle()"
+  },
+  "variables": {
+    "light": { "accessor": "light()" }
+  },
+  "invariants": ["type_ok()"],
+  "value_map": {
+    "light": {
+      "off": "Light::Off",
+      "on":  "Light::On"
+    }
+  }
+}

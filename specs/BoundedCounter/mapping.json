@@ -1,0 +1,15 @@
+{
+  "spec": "BoundedCounter",
+  "namespace": "bounded_counter",
+  "header": "bounded_counter.h",
+  "init": "State::init(5)",
+  "actions": {
+    "Increment": { "method": "increment()", "guarded": true },
+    "Reset":     "reset()"
+  },
+  "variables": {
+    "count": { "accessor": "count()" }
+  },
+  "invariants": ["type_ok()", "bounded_above()"],
+  "value_map": {}
+}

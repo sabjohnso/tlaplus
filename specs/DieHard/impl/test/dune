@@ -1,0 +1,3 @@
+(executable
+ (name test_die_hard)
+ (libraries die_hard alcotest qcheck qcheck-alcotest))

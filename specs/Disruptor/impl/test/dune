@@ -1,0 +1,3 @@
+(executable
+ (name test_disruptor)
+ (libraries disruptor alcotest qcheck qcheck-alcotest))
