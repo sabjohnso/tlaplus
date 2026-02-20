@@ -1,0 +1,21 @@
+{
+  "spec": "UnboundedQueue",
+  "namespace": "unbounded_queue",
+  "header": "unbounded_queue.h",
+  "init": "State::init(2, 2)",
+  "actions": {
+    "Enqueue(0)": { "method": "enqueue(0, 4)", "guarded": true },
+    "Enqueue(1)": { "method": "enqueue(1, 4)", "guarded": true },
+    "Dequeue(0)": { "method": "dequeue(0)", "guarded": true },
+    "Dequeue(1)": { "method": "dequeue(1)", "guarded": true }
+  },
+  "variables": {
+    "queue":       { "accessor": "queue()" },
+    "pSeqNo.0":    { "accessor": "p_seq_no(0)" },
+    "pSeqNo.1":    { "accessor": "p_seq_no(1)" },
+    "totalEnq":    { "accessor": "total_enq()" },
+    "enqHistory":  { "accessor": "enq_history()" },
+    "deqHistory":  { "accessor": "deq_history()" }
+  },
+  "invariants": ["type_ok(4)", "conservation()", "fifo_ordering()", "no_duplicates()", "no_loss()"]
+}
