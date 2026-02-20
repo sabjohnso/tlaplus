@@ -1,44 +1,85 @@
+# ── Java / Eclipse / Ant ─────────────────────────────────────────────
 bin/
 class/
 test-class/
 .apt_generated/
 dist/
 test-bin/
-*/screenshots
-toolbox/*/target/
-tlatools/*/target
 *.jar
 # Ignore all .jar artifacts by default, but include jars in lib dirs
 !tlatools/**/lib/
 !tlatools/**/lib/**/*.jar
 !toolbox/**/lib/
 !toolbox/**/lib/**/*.jar
+*.class
+
+# ── C++ ──────────────────────────────────────────────────────────────
+*.o
+*.obj
+*.a
+*.lib
+*.so
+*.so.*
+*.dylib
+*.dll
+*.gch
+*.pch
+*.dSYM/
+build/
+cmake-build-*/
+CMakeFiles/
+CMakeCache.txt
+cmake_install.cmake
+compile_commands.json
+
+# ── OCaml ────────────────────────────────────────────────────────────
+_build/
+_opam/
+*.byte
+*.native
+*.cmo
+*.cmi
+*.cmx
+*.cma
+*.cmxa
+*.cmxs
+*.annot
+*.install
+.merlin
+
+# ── TLA+ / TLC ──────────────────────────────────────────────────────
+.tlacache/
+states/
+states
+tlatools/states
+tlatools/org.lamport.tlatools/states/
+examples/*/states/
+general/performance/states/
+
+# ── Project-specific ─────────────────────────────────────────────────
+*/screenshots
+toolbox/*/target/
+tlatools/*/target
 toolbox/*/farsite/*.pdf
 examples/DieHard/*.toolbox
 org.lamport.tla.toolbox.uitest/farsite/DistributedSystemModule.toolbox/
 tlatools/org.lamport.tlatools/TLA+ Tools
 tlatools/org.lamport.tlatools/test-reports
 tlatools/org.lamport.tlatools/ByteUtilsTest*.bin
-tlatools/org.lamport.tlatools/states/
 *.csv
 toolbox/org.lamport.tla.toolbox.product.product/plugin_customization.ini
-examples/*/states/
-general/performance/states/
 workspace/
-states/
-states
-tlatools/states
-.DS_Store
 screenshots/
 ajcore.*.txt
 tlatools/org.lamport.tlatools/test-model/CodePlexBug08/checkpoint/
 tlatools/org.lamport.tlatools/test-model/CallGotoUnlabeledTest.old
 junit[0-9]*.properties
 junitvmwatcher[0-9]*.properties
-test.jfr
 *.jfr
 Debug05SimTest.json
 Debug05SimTest.bin
 tlatools/org.lamport.tlatools/test-model/test.out
-.tlacache/
+
+# ── OS / Editor ──────────────────────────────────────────────────────
+.DS_Store
 .Rproj.user
