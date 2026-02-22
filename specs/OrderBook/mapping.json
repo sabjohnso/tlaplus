@@ -1,0 +1,60 @@
+{
+  "spec": "OrderBook",
+  "namespace": "orderbook",
+  "header": "orderbook.h",
+  "constants": {
+    "MaxPrice": 2,
+    "MaxOrderId": 2,
+    "MaxSize": 2,
+    "MaxSeq": 6,
+    "MaxEvents": 8
+  },
+  "init": "State::init(2, 2, 2)",
+  "state_type": "opaque",
+  "notes": "State is abstract: init() is the only constructor, actions are the only transformers.",
+  "variables": {
+    "phase":       { "accessor": "phase()",        "type": "enum Phase" },
+    "l3book.1":    { "accessor": "order(1)",       "type": "std::optional<Order>" },
+    "l3book.2":    { "accessor": "order(2)",       "type": "std::optional<Order>" },
+    "expectedSeq": { "accessor": "expected_seq()", "type": "uint32_t" },
+    "inMatch":     { "accessor": "in_match()",     "type": "bool" }
+  },
+  "actions": {
+    "Connect":                          { "method": "connect()",                          "guarded": true },
+    "ReceiveSnapshot":                  { "method": "receive_snapshot(snapshot)",          "guarded": true,
+                                          "notes": "snapshot is any valid, healthy book" },
+    "RequestRecovery":                  { "method": "request_recovery()",                 "guarded": true },
+    "ReceiveNew(oid, side, p, sz)":     { "method": "receive_new(oid, side, price, size)","guarded": true },
+    "ReceiveCancel(oid)":               { "method": "receive_cancel(oid)",                "guarded": true },
+    "ReceiveChangeStandalone(oid, sz)": { "method": "receive_change(oid, new_size)",      "guarded": true },
+    "ReceiveMatchDelete(oid)":          { "method": "receive_match_delete(oid)",           "guarded": true },
+    "ReceiveMatchChange(oid, sz)":      { "method": "receive_match_change(oid, new_size)", "guarded": true },
+    "ReceiveTrade":                     { "method": "receive_trade()",                    "guarded": true },
+    "DetectGap":                        { "method": "detect_gap()",                       "guarded": true }
+  },
+  "derived": {
+    "L2(side, price)": { "accessor": "l2(side, price)", "type": "uint32_t" },
+    "BestBid":         { "accessor": "best_bid()",      "type": "uint32_t" },
+    "BestAsk":         { "accessor": "best_ask()",      "type": "uint32_t" }
+  },
+  "invariants": [
+    "type_ok()",
+    "l2_well_defined()",
+    "book_health_at_rest()",
+    "order_bound()"
+  ],
+  "environment": {
+    "ExchangeAdvance": "Modeled by test harness, not part of implementation"
+  },
+  "value_map": {
+    "phase": {
+      "Disconnected":  "Phase::Disconnected",
+      "Snapshotting":  "Phase::Snapshotting",
+      "Streaming":     "Phase::Streaming",
+      "Recovering":    "Phase::Recovering"
+    },
+    "l3book.*": {
+      "NoOrder": "std::nullopt"
+    }
+  }
+}
